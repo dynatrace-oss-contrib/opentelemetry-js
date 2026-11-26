@@ -8,8 +8,10 @@ import type { InstrumentationConfig } from '@opentelemetry/instrumentation';
 export type IgnoreMatcher = string | RegExp | ((str: string) => boolean);
 
 export interface GrpcInstrumentationConfig extends InstrumentationConfig {
-  /* Omits tracing on any gRPC methods that match any of
-   * the IgnoreMatchers in the ignoreGrpcMethods list
+  /**
+   * gRPC instrumentation will not trace any methods that match anything in
+   * this list. You may pass a string (case-insensitive match), a `RegExp`
+   * object, or a filter function.
    */
   ignoreGrpcMethods?: IgnoreMatcher[];
   /** Map the following gRPC metadata to span attributes. */
